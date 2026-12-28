@@ -42,6 +42,8 @@ Items are currently ordered by insertion time. Users should be able to drag item
 
 ### 3. Spending History & Analytics Dashboard
 
+**Status: built** (finish a trip, six-month spending, price book, CSV)
+
 **Priority: High** | **Effort: Medium**
 
 Track estimated spending over time. Show a simple dashboard: weekly/monthly spend trend, category breakdown (pie chart), average cost per trip, and budget adherence rate. All data stays in localStorage.

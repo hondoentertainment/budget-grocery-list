@@ -1,12 +1,14 @@
-export default function ValueCalculator({ calcData, onCalcChange, result }) {
+import { useState } from 'react'
+import { compareUnitPrices } from '../lib/grocery'
+
+export default function ValueCalculator() {
+  const [calcData, onCalcChange] = useState({ p1: '', w1: '', p2: '', w2: '' })
+  const result = compareUnitPrices(calcData)
   return (
-    <section id="value-calculator-panel" className="card value-calc-card" aria-labelledby="calc-heading">
-      <div className="card-header">
-        <div className="card-icon icon-results" aria-hidden="true">
-          ⚖️
-        </div>
-        <h2 id="calc-heading">Unit price comparison</h2>
-      </div>
+    <details className="card">
+      <summary>
+        <h2>Which size is the better deal?</h2>
+      </summary>
       <p className="calc-hint">Enter total price and weight or volume (same units for both options).</p>
       <div className="calc-grid">
         <div className="calc-col">
@@ -65,6 +67,6 @@ export default function ValueCalculator({ calcData, onCalcChange, result }) {
           {result}
         </div>
       )}
-    </section>
+    </details>
   )
 }

@@ -7,26 +7,26 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist', 'dev-dist', 'playwright-report']),
   {
-    files: ['api/**/*.js', 'playwright.config.js'],
+    files: ['api/**/*.js', 'playwright.config.js', 'tests/**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: globals.node,
+      globals: { ...globals.node, ...globals.browser },
     },
   },
   {
     files: ['vite.config.js'],
     extends: [js.configs.recommended],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: 'latest',
       sourceType: 'module',
       globals: globals.node,
     },
   },
   {
     files: ['**/*.{js,jsx}'],
-    ignores: ['api/**', 'playwright.config.js', 'vite.config.js'],
+    ignores: ['api/**', 'tests/**', 'playwright.config.js', 'vite.config.js'],
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,
