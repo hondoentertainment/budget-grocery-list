@@ -32,7 +32,14 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,svg,png,woff2}'],
+        // The receipt reader is large, so it is kept only once someone uses it.
+        globIgnores: ['ocr/**'],
         runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/ocr/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'receipt-reader' },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',

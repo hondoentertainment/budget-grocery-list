@@ -83,7 +83,7 @@ test('backs up and restores', async ({ page }) => {
   await page.evaluate(() => localStorage.clear())
   await page.reload()
   await expect(page.locator('.item-row')).toHaveCount(0)
-  await page.locator('input[type=file]').setInputFiles({
+  await page.locator('input[accept*=json]').setInputFiles({
     name: 'grocery-backup.json',
     mimeType: 'application/json',
     buffer: (await import('node:fs')).readFileSync(path),

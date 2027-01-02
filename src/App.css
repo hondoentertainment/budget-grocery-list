@@ -60,6 +60,7 @@ details.card > summary h2 {
 /* Controls */
 input[type='text'],
 input[type='number'],
+input[type='date'],
 input[type='search'],
 textarea {
   width: 100%;
@@ -483,6 +484,43 @@ input.has-prefix {
   background: #cc0000;
 }
 
+/* Shopping plan and receipts */
+.plan-answer {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.plan-stop {
+  border-top: 1px solid var(--border-color);
+  margin-top: 0.75rem;
+}
+
+.plan-stop summary {
+  padding: 0.75rem 0;
+}
+
+.plan-stop summary span {
+  margin-left: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.plan-stop ul {
+  padding-left: 1.25rem;
+}
+
+.receipt-line {
+  display: grid;
+  grid-template-columns: 1fr 4rem 5.5rem auto;
+  align-items: start;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.receipt-line input {
+  padding: 0.5rem;
+}
+
 /* Unit price calculator */
 .calc-hint {
   margin: 0.75rem 0;
@@ -621,6 +659,7 @@ thead th {
     display: none;
   }
 
+  .receipt-head,
   .finish-trip .input-group {
     flex-direction: column;
   }

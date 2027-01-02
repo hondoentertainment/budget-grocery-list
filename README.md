@@ -1,10 +1,13 @@
 # Budget Grocery List
 
-A grocery list that adds up as you go and remembers what you paid last time. Works offline, with no account.
+A grocery list that adds up as you go, learns your prices from your receipts, and tells you which store is cheapest for this list. Works offline, with no account.
 
 ## Features
 
 - **Running total:** list total, cart total and what is left of the budget stay in view while you shop.
+- **Where to shop:** compares the whole list at each store you use, from prices you really paid, and suggests a second stop only when it saves $5 or more. Prices it is guessing are marked.
+- **Receipts:** photograph one, or paste its text, to fill in every price at once. The photo is read on the device with [Tesseract](https://github.com/naptha/tesseract.js) and never uploaded. You check the lines before they are saved, and a line renamed once is known next time.
+- **Running low:** things bought at least three times are offered again when they are about due.
 - **Price memory:** finish a trip and the app keeps each price. Next time it fills in the last price, warns when something costs more than you usually pay, and shows which of your stores was cheapest.
 - **Spending:** six months of totals, average trip, how often you stayed within budget, and CSV download.
 - **Fast entry:** type `2 milk $3.50, eggs, bread`, paste a recipe's ingredients, speak, or tap a staple.
@@ -16,7 +19,9 @@ A grocery list that adds up as you go and remembers what you paid last time. Wor
 ## Limits
 
 - Lists and history live in one browser. There is no sync, so use "Back up everything" before clearing browser data.
-- Prices are the ones you type. The app does not read store prices.
+- Prices come from you and your receipts. The app does not read store prices.
+- Receipt photos can be misread, mostly single digits. The form shows when the lines and the total disagree. The reader is about 7 MB, fetched the first time and then kept for offline use.
+- Weighed items are saved at what that bag cost, not per pound.
 
 ## Development
 
@@ -29,7 +34,7 @@ npm run dev
 |---------|-------------|
 | `npm run build` | Production build with the offline service worker |
 | `npm run lint` | ESLint |
-| `npm test` | Unit tests: lists, prices, sharing, AI proxy |
+| `npm test` | Unit tests: lists, prices, store plan, receipts, sharing, AI proxy |
 | `npm run test:e2e` | Browser tests on desktop and phone (`npx playwright install chromium` first) |
 
 ## AI setup

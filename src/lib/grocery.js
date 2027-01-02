@@ -136,7 +136,8 @@ export function priceBook(trips) {
     // Latest price at each named store, so an old bargain doesn't win forever.
     const stores = new Map()
     for (const entry of record.entries) {
-      if (entry.store && !stores.has(entry.store)) stores.set(entry.store, entry)
+      const key = entry.store.toLowerCase()
+      if (key && !stores.has(key)) stores.set(key, entry)
     }
     record.stores = [...stores.values()].sort((a, b) => a.price - b.price)
   }

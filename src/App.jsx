@@ -11,12 +11,17 @@ import {
   watchOtherTabs,
 } from './lib/persistence'
 import { addEntries, filterItems, finishTrip, parseEntry, parseIngredients, priceBook, totals } from './lib/grocery'
+import { runningLow, shopPlan } from './lib/planner'
+import { saveReceipt } from './lib/receipt'
 import { aiEnabled } from './lib/ai'
 import { download } from './lib/download'
 import Toast from './components/Toast'
 import ListTabs from './components/ListTabs'
 import BudgetSection from './components/BudgetSection'
 import ShoppingListSection from './components/ShoppingListSection'
+import RunningLow from './components/RunningLow'
+import ShopPlan from './components/ShopPlan'
+import ReceiptSection from './components/ReceiptSection'
 import FinishTrip from './components/FinishTrip'
 import HistorySection from './components/HistorySection'
 import StoreLinks from './components/StoreLinks'
@@ -41,6 +46,8 @@ export default function App() {
   const list = app.lists.find((l) => l.id === app.activeListId)
   const book = useMemo(() => priceBook(app.trips), [app.trips])
   const stores = useMemo(() => [...new Set(app.trips.map((t) => t.store).filter(Boolean))], [app.trips])
+  const plan = useMemo(() => shopPlan(list.items, book), [list.items, book])
+  const due = useMemo(() => runningLow(app.trips, list.items), [app.trips, list.items])
   const sums = totals(list)
   const toBuy = filterItems(list.items, LIST_FILTER.TO_BUY)
   const picked = filterItems(list.items, LIST_FILTER.GOT)
@@ -131,7 +138,7 @@ export default function App() {
       <div className="container">
         <header className="header">
           <h1>Budget Grocery List</h1>
-          <p>Know the total before you reach the till, and what you paid last time.</p>
+          <p>Know the total before you reach the till, and which store is cheapest for this list.</p>
         </header>
 
         {saveFailed && (
@@ -206,6 +213,14 @@ export default function App() {
             />
           )}
 
+          {due.length > 0 && <RunningLow due={due} onAdd={(items) => add(items.map(({ name }) => ({ name, qty: 1 })))} />}
+          {plan && <ShopPlan plan={plan} onCopy={copy} />}
+          <ReceiptSection
+            knownNames={[...list.items.map((i) => i.name), ...[...book.values()].map((r) => r.name)]}
+            stores={stores}
+            aliases={app.aliases}
+            onSave={(receipt) => withUndo(saveReceipt(app, receipt), 'Receipt saved.')}
+          />
           {toBuy.length > 0 && <StoreLinks items={toBuy} onCopy={copy} />}
           <ValueCalculator />
           {aiEnabled && <AiSection items={toBuy} onAddNames={(names) => add(names.map(parseEntry))} />}
