@@ -27,7 +27,7 @@ test('says which store is cheapest for this list and when a second stop pays', a
   await expect(answer).toHaveText('Two stops save about $9.00: Costco, then Aldi.')
   await page.locator('.plan-stop summary', { hasText: 'Aldi' }).click()
   await expect(page.locator('.plan-stop li').filter({ hasText: '3 milk' })).toBeVisible()
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 })
 
 test('offers what is probably running low', async ({ page }) => {

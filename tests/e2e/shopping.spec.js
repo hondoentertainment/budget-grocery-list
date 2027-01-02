@@ -94,5 +94,5 @@ test('backs up and restores', async ({ page }) => {
 test('hides AI when it is not set up and fits the screen', async ({ page }) => {
   await add(page, 'milk $3, extra long organic free range pasture raised brown eggs')
   await expect(page.getByRole('heading', { name: 'Ask AI' })).toHaveCount(0)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 })
