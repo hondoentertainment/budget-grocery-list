@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'dev-dist', 'playwright-report']),
+  globalIgnores(['public/ocr', 'dist', 'dev-dist', 'playwright-report']),
   {
     files: ['api/**/*.js', 'playwright.config.js', 'tests/**/*.js'],
     extends: [js.configs.recommended],
@@ -16,7 +16,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['vite.config.js'],
+    files: ['vite.config.js', 'scripts/**'],
     extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 'latest',
@@ -26,7 +26,7 @@ export default defineConfig([
   },
   {
     files: ['**/*.{js,jsx}'],
-    ignores: ['api/**', 'tests/**', 'playwright.config.js', 'vite.config.js'],
+    ignores: ['api/**', 'tests/**', 'playwright.config.js', 'vite.config.js', 'scripts/**'],
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,

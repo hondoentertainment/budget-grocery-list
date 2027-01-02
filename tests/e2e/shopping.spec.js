@@ -83,7 +83,7 @@ test('backs up and restores', async ({ page }) => {
   await page.evaluate(() => localStorage.clear())
   await page.reload()
   await expect(page.locator('.item-row')).toHaveCount(0)
-  await page.locator('input[type=file]').setInputFiles({
+  await page.locator('input[accept*=json]').setInputFiles({
     name: 'grocery-backup.json',
     mimeType: 'application/json',
     buffer: (await import('node:fs')).readFileSync(path),
@@ -94,5 +94,5 @@ test('backs up and restores', async ({ page }) => {
 test('hides AI when it is not set up and fits the screen', async ({ page }) => {
   await add(page, 'milk $3, extra long organic free range pasture raised brown eggs')
   await expect(page.getByRole('heading', { name: 'Ask AI' })).toHaveCount(0)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 })

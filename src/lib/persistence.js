@@ -57,6 +57,10 @@ export function normalizeState(raw) {
     lists,
     activeListId: lists.some((l) => l.id === raw?.activeListId) ? raw.activeListId : lists[0].id,
     trips: array(raw?.trips).map(normalizeTrip).filter(Boolean),
+    // What each line printed on a receipt means, as the shopper named it.
+    aliases: Object.fromEntries(
+      Object.entries(raw?.aliases ?? {}).flatMap(([key, name]) => (text(name) ? [[key, text(name)]] : [])),
+    ),
   }
 }
 
@@ -156,6 +160,7 @@ export function mergeBackup(state, json) {
   return {
     state: {
       ...state,
+      aliases: { ...backup.aliases, ...state.aliases },
       lists: [...lists, ...added],
       trips: [...state.trips, ...trips].sort((a, b) => b.date.localeCompare(a.date)),
     },
